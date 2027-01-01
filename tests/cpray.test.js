@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import Cpray from '../src/index.js';
+import { validZones } from '../src/zones.js';
 import {
   addMinutes,
   formatDate,
@@ -84,6 +85,33 @@ function mockApis({ primary, fallback }) {
 const fail = () => Promise.reject(new Error('Network down'));
 
 vi.stubGlobal('fetch', vi.fn());
+
+describe('zones', () => {
+  const label = (code) => validZones.find((z) => z.zone === code)?.label;
+
+  it("has JAKIM's 69 zones, each once", () => {
+    expect(validZones).toHaveLength(69);
+    expect(new Set(validZones.map((z) => z.zone)).size).toBe(69);
+  });
+
+  it('uses the 2027 areas for the codes JAKIM reused', () => {
+    expect(label('SWK08')).toContain('SIBU');
+    expect(label('SWK12')).toContain('KUCHING');
+    expect(label('SGR02')).toBe('GOMBAK');
+    expect(label('SGR08')).toBe('KLANG');
+    expect(label('NGS03')).toContain('SEREMBAN');
+    expect(label('KTN03')).toBeUndefined();
+  });
+
+  it('accepts the new zones', async () => {
+    fetch.mockReset();
+    mockApis({ primary: () => jsonResponse(samplePrimaryResponse), fallback: fail });
+    for (const zone of ['ktn02', 'ngs03', 'phg07', 'sgr09', 'swk12']) {
+      await new Cpray().getTimesbyYear(zone);
+      expect(fetch.mock.lastCall[0]).toContain(`zone=${zone.toUpperCase()}`);
+    }
+  });
+});
 
 describe('Cpray', () => {
   let cpray;

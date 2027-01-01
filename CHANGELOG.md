@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0
+
+JAKIM has redrawn its zones. It now has 69 and reused old codes for different places, so 1.4.0 returns another area's times for much of Sarawak and Selangor.
+
+### Changed
+
+- **These codes now mean a different or smaller area. Check any you have saved:** `SGR01`–`SGR03`, `SWK01`–`SWK09`, `NGS02` (Seremban and Port Dickson are now `NGS03`) and `PHG02` (Rompin is now `PHG07`). For example, Kuching was `SWK08` and is now `SWK12`; `SWK08` is now Sibu and Mukah.
+- Zone labels follow JAKIM's current names.
+
+### Added
+
+- New zones, which 1.4.0 rejected as invalid: `KTN02`, `NGS03`, `PHG07`, `SGR04`–`SGR09` and `SWK10`–`SWK12`.
+
+### Removed
+
+- `KTN03`. JAKIM has no data for it; its area is now `KTN02`.
+
 ## 1.4.0
 
 ### Fixed
